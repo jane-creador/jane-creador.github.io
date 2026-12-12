@@ -1,0 +1,61 @@
+<!-- The Top Bar -->
+
+<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
+  <div
+    id="topbar"
+    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
+  >
+    <!-- Breadcrumb removed on purpose (clean layout). Empty element kept for the theme scripts. -->
+    <nav id="breadcrumb" aria-hidden="true"></nav>
+
+    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
+      <i class="fas fa-bars fa-fw"></i>
+    </button>
+
+    <div id="topbar-title">
+      {% if page.layout == 'home' %}
+        {{- site.data.locales[include.lang].title | default: site.title -}}
+      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
+        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
+        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+      {% else %}
+        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
+      {% endif %}
+    </div>
+
+    <!-- Language switch: both options visible, the current one highlighted -->
+    {%- if page.lang contains 'es' -%}
+      {%- assign jc_alt = page.translation | default: '/' -%}
+    {%- else -%}
+      {%- assign jc_alt = page.translation | default: '/es/' -%}
+    {%- endif -%}
+    <div id="jc-lang" class="jc-lang" role="group" aria-label="Language / Idioma">
+      {%- if page.lang contains 'es' -%}
+        <a href="{{ jc_alt | relative_url }}" lang="en" title="Read in English">EN</a>
+        <span class="is-current" aria-current="true">ES</span>
+      {%- else -%}
+        <span class="is-current" aria-current="true">EN</span>
+        <a href="{{ jc_alt | relative_url }}" lang="es" title="Leer en español">ES</a>
+      {%- endif -%}
+    </div>
+
+    <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
+      <i class="fas fa-search fa-fw"></i>
+    </button>
+
+    <search id="search" class="align-items-center ms-3 ms-lg-0">
+      <i class="fas fa-search fa-fw"></i>
+      <input
+        class="form-control"
+        id="search-input"
+        type="search"
+        aria-label="search"
+        autocomplete="off"
+        placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
+      >
+    </search>
+    <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
+      {{- site.data.locales[include.lang].search.cancel -}}
+    </button>
+  </div>
+</header>

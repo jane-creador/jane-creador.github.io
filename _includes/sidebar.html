@@ -1,0 +1,41 @@
+<!-- The Side Bar (Jane-creador) -->
+{%- if page.lang contains 'es' -%}{%- assign jc_es = true -%}{%- assign jc_home = '/es/' -%}{%- assign jc_lk = 'es' -%}{%- else -%}{%- assign jc_es = false -%}{%- assign jc_home = '/' -%}{%- assign jc_lk = 'en' -%}{%- endif -%}
+
+<aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
+  <header class="profile-wrapper">
+    <a href="{{ jc_home | relative_url }}" id="avatar" class="rounded-circle">
+      {%- if site.avatar != empty and site.avatar -%}
+        {%- capture avatar_url -%}
+          {% include media-url.html src=site.avatar %}
+        {%- endcapture -%}
+        <img src="{{- avatar_url -}}" width="112" height="112" alt="avatar" onerror="this.style.display='none'">
+      {%- endif -%}
+    </a>
+
+    <a class="site-title d-block" href="{{ jc_home | relative_url }}">{{ site.title }}</a>
+  </header>
+
+  <nav class="flex-column flex-grow-1 w-100 ps-0">
+    <ul class="nav">
+      {% for tab in site.tabs %}
+        {%- if jc_es and tab.translation -%}
+          {%- assign jc_url = tab.translation -%}{%- assign jc_title = tab.title_es | default: tab.title -%}
+        {%- else -%}
+          {%- assign jc_url = tab.url -%}{%- assign jc_title = tab.title -%}
+        {%- endif -%}
+        <li class="nav-item{% if jc_url == page.url %}{{ ' active' }}{% endif %}">
+          <a href="{{ jc_url | relative_url }}" class="nav-link">
+            <i class="fa-fw {{ tab.icon }}"></i>
+            <span>{{ jc_title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <div class="sidebar-bottom jc-sidebar-contact w-100">
+    {%- assign jc_done = site.data.labels[jc_lk].copied -%}
+    {% include copy-email.html done=jc_done %}
+    <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</aside>

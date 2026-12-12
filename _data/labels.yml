@@ -1,0 +1,20 @@
+# Small interface words (EN / ES). Not shown in the editor.
+
+en:
+  projects: Projects
+  articles: Writing
+  live: Live site
+  code: Code
+  video: Video
+  read: Read the case study
+  copied: Copied
+  translated: English version of a text originally written in Spanish.
+es:
+  projects: Proyectos
+  articles: Escritos
+  live: Sitio en vivo
+  code: Código
+  video: Video
+  read: Ver el caso completo
+  copied: Copiado
+  translated: Traducción al español de un texto escrito originalmente en inglés.

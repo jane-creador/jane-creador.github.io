@@ -1,0 +1,2 @@
+{%- comment -%} Email shown as text; clicking it copies the address. Param: done (label after copying) {%- endcomment -%}
+<button type="button" class="jc-copy" data-copy="{{ site.social.email }}" data-done="{{ include.done | default: 'Copied' }}" title="Copy">{{ site.social.email }}</button>

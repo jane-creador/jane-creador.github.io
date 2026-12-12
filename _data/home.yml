@@ -1,0 +1,17 @@
+# Home page texts. Editable from /admin → Pages → Home texts.
+# "en" is the default version; "es" is shown at /es/
+
+en:
+  name: Esparza A.
+  tagline: Web systems · data management · UX-UI · AI
+  intro: 'I''m a Web Systems Development Student, with a multidisciplinary background in teaching, design,
+    arts and communication. My studies focus on web system architecture and integration: frontend, backend,
+    databases and cloud. I want to specialize in database management, and I''m also learning about AI
+    and its applications.'
+es:
+  name: Esparza A.
+  tagline: Sistemas web · gestión de datos · UX-UI · IA
+  intro: 'Soy estudiante de Desarrollo de Sistemas Web, con formación multidisciplinaria en docencia,
+    diseño, artes y comunicación. Mis estudios se enfocan en la arquitectura e integración de sistemas
+    web: frontend, backend, bases de datos y nube. Quiero especializarme en gestión de bases de datos
+    y también estoy aprendiendo sobre IA y sus aplicaciones.'

@@ -1,0 +1,17 @@
+{%- comment -%} List of articles. Param: lk ('en' | 'es') {%- endcomment -%}
+<ul class="jc-list">
+{%- for p in site.categories['Writing'] -%}
+  {%- if include.lk == 'es' and p.translation -%}
+    {%- assign link = p.translation | relative_url -%}{%- assign ttl = p.title_es | default: p.title -%}{%- assign d = p.description_es | default: p.description -%}
+  {%- else -%}
+    {%- assign link = p.url | relative_url -%}{%- assign ttl = p.title -%}{%- assign d = p.description -%}
+  {%- endif -%}
+  <li>
+    <a href="{{ link }}">
+      <span class="jc-list-date">{{ p.date | date: '%m · %Y' }}</span>
+      <span class="jc-list-title">{{ ttl }}</span>
+      {%- if d -%}<span class="jc-list-desc">{{ d }}</span>{%- endif -%}
+    </a>
+  </li>
+{%- endfor -%}
+</ul>

@@ -1,0 +1,45 @@
+{%- comment -%} Resume rendered from _data/resume.yml. Param: lk ('en' | 'es') {%- endcomment -%}
+{%- assign r = site.data.resume[include.lk] -%}
+{%- assign t = site.data.labels[include.lk] -%}
+<div class="jc-resume">
+  <p class="jc-resume-headline">{{ r.headline }}</p>
+  <p class="jc-resume-contact">{% include copy-email.html done=t.copied %}<a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+  <p class="jc-resume-profile">{{ r.profile }}</p>
+
+  {%- for s in r.sections -%}
+  <section class="jc-resume-section">
+    <h2>{{ s.title }}</h2>
+    <ul class="jc-timeline">
+      {%- for it in s.items -%}
+      <li>
+        <div class="jc-row">
+          <span class="jc-list-date">{{ it.date }}</span>
+          <div class="jc-row-body">
+            <span class="jc-list-title">{{ it.title }}</span>
+            {%- if it.place -%}<span class="jc-list-desc">{{ it.place }}</span>{%- endif -%}
+            {%- if it.points -%}
+            <ul class="jc-points">
+              {%- for pt in it.points -%}<li>{{ pt }}</li>{%- endfor -%}
+            </ul>
+            {%- endif -%}
+            {%- if it.tech -%}<span class="jc-row-tech">{{ it.tech }}</span>{%- endif -%}
+            {%- if it.links -%}
+            <span class="jc-textlinks">
+              {%- for l in it.links -%}
+                {%- assign first = l.url | slice: 0 -%}
+                {%- if first == '/' -%}
+                  <a href="{{ l.url | relative_url }}">{{ l.label }}</a>
+                {%- else -%}
+                  <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            {%- endif -%}
+          </div>
+        </div>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+  {%- endfor -%}
+</div>

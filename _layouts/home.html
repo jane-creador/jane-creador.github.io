@@ -1,0 +1,22 @@
+---
+layout: default
+---
+
+{%- if page.lang contains 'es' -%}{%- assign lk = 'es' -%}{%- assign base = '/es' -%}{%- else -%}{%- assign lk = 'en' -%}{%- assign base = '' -%}{%- endif -%}
+{%- assign h = site.data.home[lk] -%}
+{%- assign t = site.data.labels[lk] -%}
+
+<section class="jc-intro" aria-label="Introduction">
+  <div class="jc-intro-main">
+    <h1 class="jc-intro-name">{{ h.name }}</h1>
+    <p class="jc-intro-tagline">{{ h.tagline }}</p>
+    <p class="jc-intro-text">{{ h.intro }}</p>
+  </div>
+
+  <nav class="jc-intro-links" aria-label="Contact and sections">
+    {% include copy-email.html done=t.copied %}
+    <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="{{ base | append: '/projects/' | relative_url }}">{{ t.projects }}</a>
+    <a href="{{ base | append: '/writing/' | relative_url }}">{{ t.articles }}</a>
+  </nav>
+</section>

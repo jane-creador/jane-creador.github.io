@@ -1,0 +1,32 @@
+{%- comment -%} Projects as full-screen sections, one after another. Param: lk ('en' | 'es') {%- endcomment -%}
+{%- assign t = site.data.labels[include.lk] -%}
+<div class="jc-projects">
+{%- for p in site.categories['Projects'] -%}
+  {%- if include.lk == 'es' and p.translation -%}
+    {%- assign link = p.translation | relative_url -%}{%- assign title = p.title_es | default: p.title -%}
+    {%- assign summary = p.summary_es | default: p.summary -%}{%- assign role = p.role_es | default: p.role -%}
+  {%- else -%}
+    {%- assign link = p.url | relative_url -%}{%- assign title = p.title -%}
+    {%- assign summary = p.summary -%}{%- assign role = p.role -%}
+  {%- endif -%}
+  <section class="jc-project">
+    {%- if p.image -%}
+    <a class="jc-project-media" href="{{ link }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ p.image.path | default: p.image | relative_url }}" alt="" loading="lazy">
+    </a>
+    {%- endif -%}
+    <div class="jc-project-body">
+      <p class="jc-project-meta">{{ p.date | date: '%Y' }}{% if role %} · {{ role }}{% endif %}</p>
+      <h2 class="jc-project-title"><a href="{{ link }}">{{ title }}</a></h2>
+      {%- if summary -%}<p class="jc-project-text">{{ summary }}</p>{%- endif -%}
+      {%- if p.stack -%}<p class="jc-project-stack">{{ p.stack }}</p>{%- endif -%}
+      <p class="jc-textlinks">
+        <a href="{{ link }}">{{ t.read }}</a>
+        {%- if p.live -%}<a href="{{ p.live }}" target="_blank" rel="noopener noreferrer">{{ t.live }}</a>{%- endif -%}
+        {%- if p.repo -%}<a href="{{ p.repo }}" target="_blank" rel="noopener noreferrer">{{ t.code }}</a>{%- endif -%}
+        {%- if p.video -%}<a href="{{ p.video }}" target="_blank" rel="noopener noreferrer">{{ t.video }}</a>{%- endif -%}
+      </p>
+    </div>
+  </section>
+{%- endfor -%}
+</div>

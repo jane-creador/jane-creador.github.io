@@ -1,0 +1,13 @@
+{%- comment -%} Project links (as words) and translation note, under the post title. {%- endcomment -%}
+{%- if page.lang contains 'es' -%}{%- assign jc_lk = 'es' -%}{%- else -%}{%- assign jc_lk = 'en' -%}{%- endif -%}
+{%- assign t = site.data.labels[jc_lk] -%}
+{%- if page.live or page.repo or page.video -%}
+  <p class="jc-textlinks">
+    {%- if page.live -%}<a href="{{ page.live }}" target="_blank" rel="noopener noreferrer">{{ t.live }}</a>{%- endif -%}
+    {%- if page.repo -%}<a href="{{ page.repo }}" target="_blank" rel="noopener noreferrer">{{ t.code }}</a>{%- endif -%}
+    {%- if page.video -%}<a href="{{ page.video }}" target="_blank" rel="noopener noreferrer">{{ t.video }}</a>{%- endif -%}
+  </p>
+{%- endif -%}
+{%- if page.translated -%}
+  <p class="jc-translated">{{ t.translated }}</p>
+{%- endif -%}

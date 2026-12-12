@@ -1,0 +1,237 @@
+# Sveltia CMS — the editor at https://jane-creador.github.io/admin/
+# Sign in with a GitHub personal access token (see GUIA.md). Only you can edit.
+
+backend:
+  name: github
+  repo: jane-creador/jane-creador.github.io
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Delete {{collection}} “{{slug}}”'
+
+site_url: https://jane-creador.github.io
+display_url: https://jane-creador.github.io
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+
+collections:
+  # ---------------- Writing ----------------
+  - name: articles
+    label: Writing (English)
+    label_singular: Text
+    folder: _posts/writing
+    create: true
+    delete: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{title}} · {{date}}'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss ZZ' }
+      - { label: Section, name: categories, widget: hidden, default: [Writing] }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - label: Cover image
+        name: image
+        widget: object
+        required: false
+        fields:
+          - { label: Image, name: path, widget: image }
+          - { label: Description, name: alt, widget: string, required: false }
+      - { label: Spanish title (for lists), name: title_es, widget: string, required: false }
+      - { label: Spanish description, name: description_es, widget: text, required: false }
+      - { label: 'Spanish version URL (/es/posts/…/)', name: translation, widget: string, required: false }
+      - { label: Text, name: body, widget: markdown, modes: [rich_text, raw] }
+
+  - name: articles_es
+    label: Escritos (español)
+    label_singular: Escrito
+    folder: es/posts/writing
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Descripción corta, name: description, widget: text, required: false }
+      - { label: Fecha, name: date, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss ZZ' }
+      - { label: 'URL (/es/posts/nombre/)', name: permalink, widget: string }
+      - { label: 'URL en inglés (/posts/nombre/)', name: translation, widget: string, required: false }
+      - { label: '¿Es traducción?', name: translated, widget: boolean, required: false }
+      - { label: Etiquetas, name: tags, widget: list, required: false }
+      - label: Imagen de portada
+        name: image
+        widget: object
+        required: false
+        fields:
+          - { label: Image, name: path, widget: image }
+          - { label: Descripción, name: alt, widget: string, required: false }
+      - { name: categories, widget: hidden, default: [Writing] }
+      - { name: layout, widget: hidden, default: post }
+      - { name: lang, widget: hidden, default: es-ES }
+      - { name: comments, widget: hidden, default: true }
+      - { name: toc, widget: hidden, default: true }
+      - { label: Texto, name: body, widget: markdown, modes: [rich_text, raw] }
+
+  # ---------------- Projects ----------------
+  - name: projects
+    label: Projects (English)
+    label_singular: Project
+    folder: _posts/projects
+    create: true
+    delete: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Spanish title, name: title_es, widget: string, required: false }
+      - { label: Short description, name: description, widget: text, required: false }
+      - { label: Date, name: date, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss ZZ' }
+      - { label: Section, name: categories, widget: hidden, default: [Projects] }
+      - { label: Tags, name: tags, widget: list, required: false }
+      - label: Cover image
+        name: image
+        widget: object
+        required: false
+        fields:
+          - { label: Image, name: path, widget: image }
+          - { label: Description, name: alt, widget: string, required: false }
+      - { label: Role, name: role, widget: string, required: false }
+      - { label: Role (Spanish), name: role_es, widget: string, required: false }
+      - { label: Summary, name: summary, widget: text, required: false }
+      - { label: Summary (Spanish), name: summary_es, widget: text, required: false }
+      - { label: Technologies, name: stack, widget: string, required: false }
+      - { label: Live site URL, name: live, widget: string, required: false }
+      - { label: GitHub URL, name: repo, widget: string, required: false }
+      - { label: Video URL, name: video, widget: string, required: false }
+      - { label: 'Is this a translation?', name: translated, widget: boolean, required: false }
+      - { label: 'Spanish version URL (/es/posts/…/)', name: translation, widget: string, required: false }
+      - { label: Text, name: body, widget: markdown, modes: [rich_text, raw] }
+
+  - name: projects_es
+    label: Proyectos (español)
+    label_singular: Proyecto
+    folder: es/posts/projects
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Descripción corta, name: description, widget: text, required: false }
+      - { label: Fecha, name: date, widget: datetime, format: 'YYYY-MM-DD HH:mm:ss ZZ' }
+      - { label: 'URL (/es/posts/nombre/)', name: permalink, widget: string }
+      - { label: 'URL en inglés (/posts/nombre/)', name: translation, widget: string, required: false }
+      - { label: Sitio en vivo, name: live, widget: string, required: false }
+      - { label: GitHub, name: repo, widget: string, required: false }
+      - { label: Video, name: video, widget: string, required: false }
+      - { label: Etiquetas, name: tags, widget: list, required: false }
+      - label: Imagen de portada
+        name: image
+        widget: object
+        required: false
+        fields:
+          - { label: Image, name: path, widget: image }
+          - { label: Descripción, name: alt, widget: string, required: false }
+      - { name: categories, widget: hidden, default: [Projects] }
+      - { name: layout, widget: hidden, default: post }
+      - { name: lang, widget: hidden, default: es-ES }
+      - { name: comments, widget: hidden, default: true }
+      - { name: toc, widget: hidden, default: true }
+      - { label: Texto, name: body, widget: markdown, modes: [rich_text, raw] }
+
+  # ---------------- Pages & home ----------------
+  - name: pages
+    label: Pages
+    files:
+      - label: Resume / Currículum
+        name: resume
+        file: _data/resume.yml
+        fields:
+          - label: English
+            name: en
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Line under the name, name: headline, widget: string }
+              - { label: Profile, name: profile, widget: text }
+              - label: Sections
+                name: sections
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: Section title, name: title, widget: string }
+                  - label: Items
+                    name: items
+                    widget: list
+                    summary: '{{fields.date}} · {{fields.title}}'
+                    fields:
+                      - { label: 'Date (or left label)', name: date, widget: string }
+                      - { label: Title, name: title, widget: text }
+                      - { label: Place, name: place, widget: string, required: false }
+                      - label: Points
+                        name: points
+                        widget: list
+                        required: false
+                        field: { label: Point, name: point, widget: text }
+                      - { label: Technologies, name: tech, widget: string, required: false }
+                      - label: Links
+                        name: links
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Text, name: label, widget: string }
+                          - { label: URL, name: url, widget: string }
+          - label: Español
+            name: es
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Line under the name, name: headline, widget: string }
+              - { label: Profile, name: profile, widget: text }
+              - label: Sections
+                name: sections
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { label: Section title, name: title, widget: string }
+                  - label: Items
+                    name: items
+                    widget: list
+                    summary: '{{fields.date}} · {{fields.title}}'
+                    fields:
+                      - { label: 'Date (or left label)', name: date, widget: string }
+                      - { label: Title, name: title, widget: text }
+                      - { label: Place, name: place, widget: string, required: false }
+                      - label: Points
+                        name: points
+                        widget: list
+                        required: false
+                        field: { label: Point, name: point, widget: text }
+                      - { label: Technologies, name: tech, widget: string, required: false }
+                      - label: Links
+                        name: links
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: Text, name: label, widget: string }
+                          - { label: URL, name: url, widget: string }
+      - label: Home texts (EN / ES)
+        name: home
+        file: _data/home.yml
+        fields:
+          - label: English
+            name: en
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Line under the name, name: tagline, widget: string }
+              - { label: Introduction, name: intro, widget: text }
+          - label: Español
+            name: es
+            widget: object
+            fields:
+              - { label: Nombre, name: name, widget: string }
+              - { label: Línea bajo el nombre, name: tagline, widget: string }
+              - { label: Introducción, name: intro, widget: text }

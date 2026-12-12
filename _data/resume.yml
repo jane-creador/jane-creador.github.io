@@ -1,0 +1,230 @@
+# Resume content (EN / ES). Editable from /admin → Pages → Resume.
+# Each section has items. An item can have: date, title, place, links, points, tech.
+
+en:
+  name: "Esparza A."
+  headline: "Web Systems Development Student · Guadalajara"
+  profile: >-
+    Web Systems Development student with a multidisciplinary background in teaching, design,
+    arts, and communication, which strengthened my empathy, teamwork, and soft skills. My studies
+    focus on web system architecture and integration, including frontend, backend, databases, and
+    cloud technologies. I want to specialize in database management, and I'm also learning about AI
+    and its applications. Thanks to my background, I have strong experience in UX design.
+  sections:
+    - title: "Education"
+      items:
+        - date: "2024 – Present"
+          title: "B.S. in Web Systems Development"
+          place: "Universidad de Guadalajara (UDG Virtual)"
+        - date: "2014 – 2019"
+          title: "B.A. in Theatrical Expression"
+          place: "Universidad de Guadalajara"
+        - date: "2018"
+          title: "Communications & Advertising"
+          place: "Fundación Universitaria Bellas Artes Medellín · Academic exchange"
+        - date: "2012 – 2014"
+          title: "Graphic Design Diploma"
+          place: "Universidad de Guadalajara"
+
+    - title: "Technical skills"
+      items:
+        - date: "Programming & Web"
+          title: "HTML, CSS, SCSS, API integration, frontend-backend integration. PHP, CodeIgniter 4 (MVC), JavaScript (basic)."
+        - date: "Databases"
+          title: "SQL, MySQL, PostgreSQL integration, MongoDB, relational and NoSQL database design, data management."
+        - date: "Cloud & Deployment"
+          title: "Cloud computing concepts, Railway deployment, Git/GitHub, cloud database configuration."
+        - date: "Tools & Development"
+          title: "MongoDB Compass, mongosh, phpMyAdmin, AI-assisted development, prompt engineering, application testing."
+        - date: "Project Management & Design"
+          title: "Agile/Scrum, backlog organization, sprint planning, UX/UI design, user flows, technical documentation."
+
+    - title: "Selected projects"
+      items:
+        - date: "2026"
+          title: "Lexi-Koh – Vocabulary Learning Web Application"
+          links:
+            - { label: "Live demo", url: "https://web-production-c2828.up.railway.app" }
+            - { label: "GitHub", url: "https://github.com/jane-creador/lexi-koh-list" }
+            - { label: "Case study", url: "/posts/lexi-koh/" }
+          points:
+            - "Conceptualized and developed a web application for personalized English vocabulary learning, featuring interactive quizzes, custom vocabulary groups, personal notes, external dictionary links, and curated learning-resource collections."
+            - "Defined the product architecture, user experience, visual identity, and technology stack."
+            - "Directed AI-assisted development through structured prompts and technical decisions."
+            - "Configured PostgreSQL integration and deployed the application on Railway, connecting GitHub and testing its functionality in a live environment."
+          tech: "Python (Flask), SQLAlchemy, PostgreSQL, HTML, CSS, JavaScript, Railway, GitHub, AI-assisted development"
+        - date: "2025"
+          title: "Hospital Emergency Service – Database Design (MySQL and MongoDB)"
+          place: "Academic project"
+          links:
+            - { label: "Case study", url: "/posts/hospital-emergency-database/" }
+          points:
+            - "Designed an E-R model and logical model for a hospital emergency service, based on an interview with a physician about how the service operates."
+            - "Implemented the database in MySQL with primary and foreign keys, and practiced JOIN queries across tables."
+            - "Translated the model into a MongoDB document-based schema and practiced CRUD operations, queries, and basic aggregation pipelines using mongosh and MongoDB Compass."
+          tech: "MySQL, SQL, phpMyAdmin, MongoDB, mongosh, MongoDB Compass"
+        - date: "2026"
+          title: "Hamacas Mayab – E-commerce Website Prototype"
+          place: "Academic project"
+          links:
+            - { label: "Website", url: "https://hamacasmayab.xo.je/?i=3" }
+            - { label: "Case study", url: "/posts/hamacas-mayab/" }
+          points:
+            - "Contributed to an e-commerce prototype for artisanal hammocks using WordPress."
+            - "Served as Scrum Master, organizing the product backlog, assigning team responsibilities, planning sprint activities, and coordinating project progress."
+          tech: "WordPress, Agile/Scrum, UX/UI"
+        - date: "2025"
+          title: "Agatta Trembú – E-commerce Frontend Prototype"
+          place: "Academic project"
+          links:
+            - { label: "GitHub", url: "https://github.com/jane-creador/Producto-Int-tienda-e-commerceagatta-trembu-2" }
+          points:
+            - "Built a multi-page store prototype (home, catalog, purchase, about, login and admin views)."
+          tech: "HTML, CSS, JavaScript"
+        - date: "Academic"
+          title: "PHP & MySQL Web Applications"
+          place: "Academic projects"
+          links:
+            - { label: "GitHub (CodeIgniter project)", url: "https://github.com/jane-creador/codeigniter-mvc-proyecto" }
+          points:
+            - "Built database-connected web applications: a movie collection and an image journal in CodeIgniter 4 (MVC) with user and post management and image uploads."
+          tech: "PHP, CodeIgniter 4, MySQL, SQL, JSON, Bootstrap"
+
+    - title: "Previous experience"
+      items:
+        - date: "07.2019 – 12.2021"
+          title: "Art Teacher & Pedagogue"
+          place: "Colegio Inglés Hidalgo"
+          points:
+            - "Designed and facilitated interdisciplinary educational projects integrating arts, science, mathematics, and language."
+            - "Developed learning activities focused on creativity, communication, autonomy, and collaborative work."
+        - date: "2014 – 2022"
+          title: "Creative Arts & Production Experience"
+          points:
+            - "Worked as an actress, dancer, arts educator, and creative collaborator in artistic productions, workshops, short films, plays, and series."
+        - date: "11.2022 – 11.2023"
+          title: "Au Pair"
+          place: "Germany"
+          points:
+            - "Provided childcare in an international household while developing German language skills through daily immersion."
+
+    - title: "Languages"
+      items:
+        - { date: "Spanish", title: "Native" }
+        - { date: "English", title: "Advanced" }
+        - { date: "German", title: "Intermediate" }
+        - { date: "Italian", title: "Basic" }
+
+es:
+  name: "Esparza A."
+  headline: "Estudiante de Desarrollo de Sistemas Web · Guadalajara"
+  profile: >-
+    Estudiante de Desarrollo de Sistemas Web con formación multidisciplinaria en docencia, diseño,
+    artes y comunicación, lo que fortaleció mi empatía, trabajo en equipo y habilidades blandas. Mis
+    estudios se enfocan en la arquitectura e integración de sistemas web, incluyendo frontend, backend,
+    bases de datos y tecnologías en la nube. Quiero especializarme en gestión de bases de datos y también
+    estoy aprendiendo sobre IA y sus aplicaciones. Gracias a mi formación, tengo amplia experiencia en diseño UX.
+  sections:
+    - title: "Formación"
+      items:
+        - date: "2024 – actualidad"
+          title: "Licenciatura en Desarrollo de Sistemas Web"
+          place: "Universidad de Guadalajara (UDG Virtual)"
+        - date: "2014 – 2019"
+          title: "Licenciatura en Expresión Teatral"
+          place: "Universidad de Guadalajara"
+        - date: "2018"
+          title: "Comunicación y Publicidad"
+          place: "Fundación Universitaria Bellas Artes Medellín · Intercambio académico"
+        - date: "2012 – 2014"
+          title: "Diplomado en Diseño Gráfico"
+          place: "Universidad de Guadalajara"
+
+    - title: "Habilidades técnicas"
+      items:
+        - date: "Programación y web"
+          title: "HTML, CSS, SCSS, integración de APIs, integración frontend-backend. PHP, CodeIgniter 4 (MVC), JavaScript (básico)."
+        - date: "Bases de datos"
+          title: "SQL, MySQL, integración con PostgreSQL, MongoDB, diseño de bases de datos relacionales y NoSQL, gestión de datos."
+        - date: "Nube y despliegue"
+          title: "Conceptos de cómputo en la nube, despliegue en Railway, Git/GitHub, configuración de bases de datos en la nube."
+        - date: "Herramientas"
+          title: "MongoDB Compass, mongosh, phpMyAdmin, desarrollo asistido por IA, ingeniería de prompts, pruebas de aplicaciones."
+        - date: "Gestión y diseño"
+          title: "Agile/Scrum, organización del backlog, planeación de sprints, diseño UX/UI, flujos de usuario, documentación técnica."
+
+    - title: "Proyectos destacados"
+      items:
+        - date: "2026"
+          title: "Lexi-Koh – Aplicación web para aprender vocabulario"
+          links:
+            - { label: "Demo en vivo", url: "https://web-production-c2828.up.railway.app" }
+            - { label: "GitHub", url: "https://github.com/jane-creador/lexi-koh-list" }
+            - { label: "Caso completo", url: "/es/posts/lexi-koh/" }
+          points:
+            - "Conceptualicé y desarrollé una aplicación web para el aprendizaje personalizado de vocabulario en inglés, con quizzes interactivos, grupos de vocabulario personalizados, notas personales, enlaces a diccionarios externos y colecciones de recursos de aprendizaje."
+            - "Definí la arquitectura del producto, la experiencia de usuario, la identidad visual y el stack tecnológico."
+            - "Dirigí el desarrollo asistido por IA mediante prompts estructurados y decisiones técnicas."
+            - "Configuré la integración con PostgreSQL y desplegué la aplicación en Railway, conectando GitHub y probando su funcionamiento en un entorno en vivo."
+          tech: "Python (Flask), SQLAlchemy, PostgreSQL, HTML, CSS, JavaScript, Railway, GitHub, desarrollo asistido por IA"
+        - date: "2025"
+          title: "Servicio de Urgencias – Diseño de base de datos (MySQL y MongoDB)"
+          place: "Proyecto académico"
+          links:
+            - { label: "Caso completo", url: "/es/posts/hospital-emergency-database/" }
+          points:
+            - "Diseñé un modelo E-R y un modelo lógico para un servicio de urgencias hospitalario, a partir de una entrevista con una médica sobre cómo opera el servicio."
+            - "Implementé la base de datos en MySQL con llaves primarias y foráneas, y practiqué consultas JOIN entre tablas."
+            - "Traduje el modelo a un esquema de documentos en MongoDB y practiqué operaciones CRUD, consultas y pipelines de agregación básicos con mongosh y MongoDB Compass."
+          tech: "MySQL, SQL, phpMyAdmin, MongoDB, mongosh, MongoDB Compass"
+        - date: "2026"
+          title: "Hamacas Mayab – Prototipo de tienda en línea"
+          place: "Proyecto académico"
+          links:
+            - { label: "Sitio web", url: "https://hamacasmayab.xo.je/?i=3" }
+            - { label: "Caso completo", url: "/es/posts/hamacas-mayab/" }
+          points:
+            - "Colaboré en un prototipo de comercio electrónico de hamacas artesanales con WordPress."
+            - "Fui Scrum Master: organicé el product backlog, asigné responsabilidades al equipo, planeé las actividades de los sprints y coordiné el avance del proyecto."
+          tech: "WordPress, Agile/Scrum, UX/UI"
+        - date: "2025"
+          title: "Agatta Trembú – Prototipo frontend de tienda en línea"
+          place: "Proyecto académico"
+          links:
+            - { label: "GitHub", url: "https://github.com/jane-creador/Producto-Int-tienda-e-commerceagatta-trembu-2" }
+          points:
+            - "Construí un prototipo de tienda de varias páginas (inicio, catálogo, compra, nosotros, inicio de sesión y vistas de administración)."
+          tech: "HTML, CSS, JavaScript"
+        - date: "Académico"
+          title: "Aplicaciones web con PHP y MySQL"
+          place: "Proyectos académicos"
+          links:
+            - { label: "GitHub (proyecto en CodeIgniter)", url: "https://github.com/jane-creador/codeigniter-mvc-proyecto" }
+          points:
+            - "Construí aplicaciones web conectadas a bases de datos: una colección de películas y un diario de imágenes en CodeIgniter 4 (MVC), con gestión de usuarios y publicaciones y carga de imágenes."
+          tech: "PHP, CodeIgniter 4, MySQL, SQL, JSON, Bootstrap"
+
+    - title: "Experiencia previa"
+      items:
+        - date: "07.2019 – 12.2021"
+          title: "Docente de Arte y Pedagoga"
+          place: "Colegio Inglés Hidalgo"
+          points:
+            - "Diseñé y facilité proyectos educativos interdisciplinarios que integraban artes, ciencias, matemáticas y lenguaje."
+            - "Desarrollé actividades de aprendizaje enfocadas en la creatividad, la comunicación, la autonomía y el trabajo colaborativo."
+        - date: "2014 – 2022"
+          title: "Experiencia en artes escénicas y producción"
+          points:
+            - "Trabajé como actriz, bailarina, educadora artística y colaboradora creativa en producciones artísticas, talleres, cortometrajes, obras de teatro y series."
+        - date: "11.2022 – 11.2023"
+          title: "Au Pair"
+          place: "Alemania"
+          points:
+            - "Cuidado infantil en un hogar internacional, mientras desarrollaba el alemán mediante inmersión diaria."
+
+    - title: "Idiomas"
+      items:
+        - { date: "Español", title: "Nativo" }
+        - { date: "Inglés", title: "Avanzado" }
+        - { date: "Alemán", title: "Intermedio" }
+        - { date: "Italiano", title: "Básico" }
