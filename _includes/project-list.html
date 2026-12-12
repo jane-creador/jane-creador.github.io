@@ -11,8 +11,7 @@
   {%- endif -%}
   <section class="jc-project">
     {%- if p.image -%}
-    <a class="jc-project-media" href="{{ link }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ p.image.path | default: p.image | relative_url }}" alt="" loading="lazy"></a>
+       <a class="jc-project-media" href="{{ link }}" tabindex="-1" aria-hidden="true" style="background: url('{{ p.image.path | default: p.image | relative_url }}') top center / cover no-repeat;"></a>
     {%- endif -%}
     <div class="jc-project-body">
       <p class="jc-project-meta">{{ p.date | date: '%Y' }}{% if role %} · {{ role }}{% endif %}</p>
